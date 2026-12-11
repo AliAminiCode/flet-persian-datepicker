@@ -26,8 +26,8 @@ A customizable Persian date picker that provides:
 - Comprehensive keyboard navigation support:
   * Escape key: Cancel/close datepicker
   * Enter key: Confirm selection
-  * A key / Right Arrow: Navigate to previous day (crosses month boundaries)
-  * D key / Left Arrow: Navigate to next day (crosses month boundaries)
+  * D key: Navigate to previous day (crosses month boundaries)
+  * A key: Navigate to next day (crosses month boundaries)
   * W key: Navigate to previous week (stays within current month)
   * S key: Navigate to next week (stays within current month)
   * Keyboard events only active in calendar mode (disabled in year/input modes)

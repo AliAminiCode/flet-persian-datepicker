@@ -59,7 +59,20 @@ ft.run(main)
 
 Clicking the button opens the picker. When a date is confirmed, the callback receives a result dictionary; `result['formatted_persian']` holds the date formatted in Persian.
 
-<!-- TODO: list every key of the result dictionary (e.g. what the Gregorian value and the date object are called) with a one-line description each. -->
+The result dictionary contains:
+
+| Key | Description |
+|---|---|
+| `date` | The selected `jdatetime.date` object |
+| `formatted_persian` | Jalali date as a `YYYY/MM/DD` string |
+| `formatted_display` | Display text: weekday and month name, then the day in Persian numerals |
+| `day_name` | Persian weekday name |
+| `month_name` | Persian month name |
+| `year`, `month`, `day` | Jalali date parts as integers |
+| `is_default` | `True` if the date equals the default date |
+| `was_originally_selected` | `True` if the date equals the previously selected date |
+
+If the user cancels, the callback receives `None`. The dictionary has no Gregorian value; convert with `result['date'].togregorian()` if you need one.
 
 ## Usage
 

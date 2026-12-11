@@ -31,3 +31,8 @@ venv/
 # Project-specific files (to ignore versions and version data)
 versions/
 version_data.py
+
+.pytest_cache/
+.freebuff/
+.venv-flet1/
+testenv/
