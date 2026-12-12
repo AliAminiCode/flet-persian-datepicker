@@ -313,7 +313,7 @@ class PersianDatePicker:
     - Month and year navigation with smooth transitions and animations
     - Floating overlay display with modal behavior and theme support
     - Full RTL (right-to-left) support for Persian text and interface
-    - Advanced keyboard navigation (Enter, Escape, A/D for days, W/S for weeks, Arrow keys)
+    - Advanced keyboard navigation (Enter, Escape, A/D for days, W/S for weeks)
     - Multiple input modes: Calendar view, Year selection, and Text input with validation
     - Visual highlighting system for default dates, selected dates, and previously chosen dates
     - Comprehensive customization through centralized configuration system
@@ -337,7 +337,7 @@ class PersianDatePicker:
             default_date (jdatetime.date, optional): The default selected date. If None, uses today's date.
             config (PersianDatePickerConfig, optional): Custom configuration object for styling and behavior. If None, uses default config.
             enable_input_mode (bool, optional): Enable text input mode toggle button. Default is True.
-            keyboard_support (bool, optional): Enable keyboard navigation (Enter, Escape, A/D, W/S, Arrows). Default is True.
+            keyboard_support (bool, optional): Enable keyboard navigation (Enter, Escape, A/D, W/S). Default is True.
         """
 
         if first_year and last_year and first_year >= last_year:
@@ -641,7 +641,6 @@ class PersianDatePicker:
 
     def create_year_grid(self, on_year_click, theme_colors, page):
         """Create the year grid for year selection"""
-        current_year = self.display_year
         start_year = self.first_year
         end_year = self.last_year
 
@@ -693,50 +692,6 @@ class PersianDatePicker:
             )
 
         return year_rows
-
-    def create_input_mode_view(self, theme_colors):
-        """Create the input mode view with text field"""
-        input_field = ft.TextField(
-            color=theme_colors["input_color"],
-            value=self.format_date_for_input(self.selected_date),
-            hint_text=self.config.INPUT_MODE_PLACEHOLDER,
-            text_align=ft.TextAlign.CENTER,
-            rtl=False,  # Date format is LTR
-            border_color=theme_colors["input_color"],
-            focused_border_color=theme_colors["input_focus_border_color"],
-            text_size=self.config.INPUT_TEXT_FONT_SIZE,
-            content_padding=ft.Padding.all(12),
-        )
-
-        error_text = ft.Text(
-            value=self.input_error,
-            color=theme_colors["error_text_color"],
-            size=self.config.ERROR_TEXT_FONT_SIZE,
-            visible=bool(self.input_error),
-            text_align=ft.TextAlign.CENTER
-        )
-
-        input_container = ft.Column(
-            [
-                ft.Container(
-                    content=ft.Text(
-                        "تاریخ را وارد کنید:",
-                        color=theme_colors["text_primary"],
-                        size=self.config.HEADER_TEXT_FONT_SIZE,
-                        text_align=ft.TextAlign.CENTER
-                    ),
-                    margin=ft.Margin.only(bottom=20)
-                ),
-                input_field,
-                error_text
-            ],
-            spacing=10,
-            alignment=ft.MainAxisAlignment.CENTER,
-            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-            height=self.config.CALENDAR_CONTAINER_HEIGHT
-        )
-
-        return input_container, input_field, error_text
 
     def close_datepicker(self, page):
         """Close the floating datepicker"""
@@ -893,7 +848,6 @@ class PersianDatePicker:
 
             if self.is_input_mode:
                 # Switching to input mode
-                self.temp_input_value = self.format_date_for_input(self.selected_date)
                 if mode_toggle_button:
                     mode_toggle_button.icon = self.config.CALENDAR_MODE_ICON
                     mode_toggle_button.tooltip = self.config.CALENDAR_MODE_BUTTON_TOOLTIP
