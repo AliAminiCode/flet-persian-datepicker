@@ -1,6 +1,9 @@
 # Flet Persian DatePicker
 
-🇬🇧 English · [🇮🇷 فارسی](README.fa.md)
+<p>
+  <a href="https://github.com/AliAminiCode/flet-persian-datepicker/actions/workflows/ci.yml"><img align="right" src="https://github.com/AliAminiCode/flet-persian-datepicker/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  🇬🇧 English · <a href="https://github.com/AliAminiCode/flet-persian-datepicker/blob/main/README.fa.md">🇮🇷 فارسی</a>
+</p>
 
 A Persian (Jalali/Shamsi) date picker for [Flet](https://flet.dev) 1.x. Flet's built-in `DatePicker` shows only the Gregorian calendar with English text. This package adds a Jalali calendar with Persian month and day names, Persian numerals and an RTL layout, styled to look like the built-in picker.
 
@@ -32,7 +35,7 @@ Requires **Python 3.10+** and **Flet 1.0.1+**.
 | 2.x | 1.0.1 or newer (below 2.0) | `pip install persian-datepicker` |
 | 1.x | 0.28.x or older | `pip install "persian-datepicker<2" "flet<1"` |
 
-Flet 1.0 renamed and removed many APIs, so version 2.0.0 and newer will not run on Flet 0.x. See [CHANGELOG.md](CHANGELOG.md) for what changed.
+Flet 1.0 renamed and removed many APIs, so version 2.0.0 and newer will not run on Flet 0.x. See [CHANGELOG.md](https://github.com/AliAminiCode/flet-persian-datepicker/blob/main/CHANGELOG.md) for what changed.
 
 ## Quick Start
 
@@ -81,6 +84,8 @@ If the user cancels, the callback receives `None`. The dictionary has no Gregori
 | Limit the selectable years | `PersianDatePicker(first_year=1400, last_year=1410)` |
 | Start from a given date | `datepicker.set_default_date(jdatetime.date(1404, 6, 1))` (takes a `jdatetime.date`, not a string) |
 | Open on a specific month | `datepicker.show(page, display_year=1403, display_month=6)` |
+| Open on a date and make it the default | `datepicker.show_specific_date(page, jdatetime.date(1404, 6, 1))` |
+| Keep the last selection between openings | `datepicker.show(page, reset_to_default=False)` (by default each `show()` resets to the default date) |
 | Turn off typed input | `PersianDatePicker(enable_input_mode=False)` |
 | Turn off keyboard shortcuts | `PersianDatePicker(keyboard_support=False)` |
 
@@ -102,32 +107,35 @@ Shortcuts work only while the picker is open and in calendar mode. They are disa
 | `W` | Previous week (stays within the current month) |
 | `S` | Next week (stays within the current month) |
 
-## Testing
+## Development
 
 `pytest` covers the date logic and validation: leap years, month and year boundary crossing, and input parsing. The widget's UI behavior is checked with smoke tests and manual testing.
 
 ```bash
 pip install -e ".[dev]"
-pytest tests/
+pytest
+ruff check .
 ```
+
+CI runs both on Python 3.10-3.13 for every push and pull request.
 
 ## Screenshots
 
 **Light mode**
 
 <div align="center">
-  <img src="screenshots/light_mode_landscape.png" alt="Persian DatePicker in light mode">
+  <img src="https://raw.githubusercontent.com/AliAminiCode/flet-persian-datepicker/main/screenshots/light_mode_landscape.png" alt="Persian DatePicker in light mode">
 </div>
 
 **Dark mode**
 
 <div align="center">
-  <img src="screenshots/dark_mode_landscape.png" alt="Persian DatePicker in dark mode">
+  <img src="https://raw.githubusercontent.com/AliAminiCode/flet-persian-datepicker/main/screenshots/dark_mode_landscape.png" alt="Persian DatePicker in dark mode">
 </div>
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md) for version history.
+See [CHANGELOG.md](https://github.com/AliAminiCode/flet-persian-datepicker/blob/main/CHANGELOG.md) for version history.
 
 ## Contributing and support
 
@@ -135,4 +143,4 @@ Found a bug or want a feature? Open an issue: <https://github.com/AliAminiCode/f
 
 ## License
 
-[MIT](https://github.com/AliAminiCode/flet-persian-datepicker/blob/master/LICENSE). Developed by [Ali Amini](mailto:aliamini9728@gmail.com).
+[MIT](https://github.com/AliAminiCode/flet-persian-datepicker/blob/main/LICENSE). Developed by [Ali Amini](mailto:aliamini9728@gmail.com).
