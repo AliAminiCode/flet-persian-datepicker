@@ -34,7 +34,7 @@ A customizable Persian date picker that provides:
   * Smart keyboard event isolation (only captures events when datepicker is open)
 
 Author: Ali Amini |----> GitHub: https://github.com/AliAminiCode
-Version: 2.0.0 - Migrated to Flet 1.0.1 APIs
+Version: 2.0.1
 """
 
 import functools
