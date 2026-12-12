@@ -33,6 +33,8 @@ versions/
 version_data.py
 
 .pytest_cache/
+.ruff_cache/
+.venv/
 .freebuff/
 .venv-flet1/
 testenv/

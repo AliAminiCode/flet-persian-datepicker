@@ -37,12 +37,12 @@ Author: Ali Amini |----> GitHub: https://github.com/AliAminiCode
 Version: 2.0.0 - Migrated to Flet 1.0.1 APIs
 """
 
-import flet as ft
-import re
-import jdatetime
 import functools
-from typing import Optional, Callable
+import re
+from collections.abc import Callable
 
+import flet as ft
+import jdatetime
 
 # =============================================================================
 # CONFIGURATION SECTION - Customize all parameters here
@@ -324,8 +324,8 @@ class PersianDatePicker:
 
     def __init__(self, first_year=PersianDatePickerConfig.DEFAULT_FIRST_YEAR,
                  last_year=PersianDatePickerConfig.DEFAULT_LAST_YEAR,
-                 default_date: Optional[jdatetime.date] = None,
-                 config: Optional[PersianDatePickerConfig] = None,
+                 default_date: jdatetime.date | None = None,
+                 config: PersianDatePickerConfig | None = None,
                  enable_input_mode: bool = True,
                  keyboard_support: bool = True):
         """
@@ -705,8 +705,8 @@ class PersianDatePicker:
             self.is_datepicker_open = False
             page.update()
 
-    def show(self, page: ft.Page, is_theme_light: bool = True, display_year: Optional[int] = None,
-             display_month: Optional[int] = None, reset_to_default: bool = True):
+    def show(self, page: ft.Page, is_theme_light: bool = True, display_year: int | None = None,
+             display_month: int | None = None, reset_to_default: bool = True):
         """
         Show the Persian DatePicker as a floating overlay.
 
