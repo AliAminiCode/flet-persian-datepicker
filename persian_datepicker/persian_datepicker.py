@@ -501,8 +501,9 @@ class PersianDatePicker:
         """Format date for input field"""
         return f"{date_obj.year}/{date_obj.month:02d}/{date_obj.day:02d}"
 
+    @staticmethod
     @functools.lru_cache(maxsize=128)
-    def get_month_days(self, year, month):
+    def get_month_days(year, month):
         """Get number of days in a Persian month (cached for performance)"""
         if month <= 6:
             return 31
